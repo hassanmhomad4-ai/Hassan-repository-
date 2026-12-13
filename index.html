@@ -14,9 +14,53 @@ a{color:var(--cyan);text-decoration:none}.wrap{width:min(1120px,92%);margin:auto
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:10px 0 44px}.stat,.panel,.feature{background:linear-gradient(145deg,#10243aee,#0b1929ee);border:1px solid var(--line);border-radius:17px}.stat{padding:16px 18px}.stat b{display:block;color:var(--cyan);font:600 20px 'IBM Plex Mono'}.stat span{color:var(--muted);font-size:13px}
 .section{padding:28px 0 65px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:20px}.section h2{font-size:1.8rem;margin:0}.section-head p{margin:5px 0 0;color:var(--muted)}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:17px}.tab{padding:9px 15px;border-radius:10px;background:#0b1a2a;border:1px solid var(--line);color:var(--muted);cursor:pointer;font:600 14px 'Tajawal'}.tab.active{color:var(--cyan);border-color:#48e0d099;background:#123044}.panel{padding:23px}.panel[hidden]{display:none}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}.field{margin-bottom:14px}.field label{display:block;margin-bottom:7px;font-weight:700;font-size:14px}.field textarea,.field input,.field select{width:100%;background:#071421;border:1px solid #28445d;color:var(--text);border-radius:10px;padding:12px;font:14px 'Tajawal';outline:none}.field textarea{min-height:116px;resize:vertical}.field textarea:focus,.field input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #48e0d018}.hint{color:var(--muted);font-size:12px;margin-top:6px}.result{background:#06111c;border:1px solid #24415a;border-radius:10px;padding:12px;min-height:48px;overflow-wrap:anywhere;white-space:pre-wrap;font:12px 'IBM Plex Mono';direction:ltr;text-align:left;color:#b9f5e9}.result:empty:before{content:"ستظهر النتيجة هنا…";color:#668096}.rowbtn{display:flex;gap:9px;flex-wrap:wrap;margin-top:10px}.notice{border:1px solid #c79c4c55;background:#4a35151c;color:#e7c98f;padding:12px 14px;border-radius:11px;font-size:13px;margin-bottom:17px}.success{color:var(--ok)}.error{color:var(--danger)}.features{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.feature{padding:18px}.feature .ico{font:22px 'IBM Plex Mono';color:var(--cyan)}.feature h3{margin:8px 0 3px}.feature p{color:var(--muted);font-size:13px;margin:0}.profile{display:grid;grid-template-columns:.8fr 1.2fr;gap:20px;align-items:center}.profile-card{padding:24px;border-radius:16px;border:1px solid #48e0d055;background:linear-gradient(145deg,#12354a,#101b35)}.avatar{width:66px;height:66px;border-radius:20px;background:#071421;border:1px solid #48e0d077;display:grid;place-items:center;color:var(--cyan);font:25px 'IBM Plex Mono'}.profile-card h3{margin:12px 0 0}.profile-card p,.profile-info p{color:var(--muted)}.profile-info li{margin:7px 0}.footer{border-top:1px solid #ffffff16;padding:24px 0;color:var(--muted);font-size:13px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.toast{position:fixed;bottom:20px;left:20px;background:#14364a;border:1px solid #48e0d088;color:var(--text);padding:12px 17px;border-radius:10px;opacity:0;transform:translateY(10px);transition:.25s;pointer-events:none}.toast.show{opacity:1;transform:none}
 @media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:48px}.orb{height:220px;grid-row:1}.ring{width:180px;height:180px}.core{width:90px;height:90px;font-size:34px}.grid2,.profile{grid-template-columns:1fr}.features{grid-template-columns:1fr}.stats{gap:7px}.stat{padding:12px}.stat span{font-size:11px}.section-head{align-items:start;flex-direction:column}.panel{padding:16px}}
+
+/* Dedicated welcome screen */
+#welcomeScreen{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 18% 20%,#16415a 0,transparent 38%),radial-gradient(ellipse at 82% 78%,#29204d 0,transparent 36%),#050d18;transition:opacity .7s ease,visibility .7s ease}
+#welcomeScreen.leaving{opacity:0;visibility:hidden;pointer-events:none}
+#welcomeScreen:before{content:"";position:absolute;inset:0;background-image:linear-gradient(#28445b33 1px,transparent 1px),linear-gradient(90deg,#28445b33 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(to bottom,#000,transparent 90%)}
+.welcome-inner{position:relative;width:min(1050px,90%);display:grid;grid-template-columns:1.1fr .9fr;gap:35px;align-items:center;padding:45px 0;animation:welcomeRise .9s both}
+.welcome-brand{display:flex;align-items:center;gap:12px;color:#eaf4ff;font-weight:800;font-size:1.2rem;margin-bottom:38px}
+.welcome-mark{width:48px;height:48px;display:grid;place-items:center;border:1px solid #48e0d099;border-radius:15px;color:#48e0d0;font:700 22px 'IBM Plex Mono';box-shadow:0 0 32px #48e0d033}
+.welcome-kicker{font:12px 'IBM Plex Mono';letter-spacing:3px;color:#48e0d0}
+.welcome-copy h1{font-size:clamp(2.8rem,6vw,5.2rem);line-height:1.12;margin:15px 0 18px;color:#f1f7ff}
+.welcome-copy h1 span{color:#48e0d0;text-shadow:0 0 35px #48e0d055}
+.welcome-copy p{max-width:570px;color:#9bb2c8;font-size:1.08rem}
+.welcome-start{margin-top:25px;display:inline-flex;align-items:center;gap:13px;padding:14px 24px;border:0;border-radius:12px;background:linear-gradient(110deg,#48e0d0,#63a8ff);color:#061522;font:800 16px 'Tajawal';cursor:pointer;box-shadow:0 12px 35px #48e0d02b;transition:.25s}
+.welcome-start:hover{transform:translateY(-4px);box-shadow:0 16px 42px #48e0d044}
+.welcome-foot{margin-top:25px;color:#68849c;font:11px 'IBM Plex Mono';letter-spacing:1px}
+.welcome-visual{height:390px;display:grid;place-items:center;position:relative}
+.welcome-orbit{width:280px;height:280px;border:1px solid #48e0d077;border-radius:50%;display:grid;place-items:center;position:relative;box-shadow:0 0 90px #48e0d01b,inset 0 0 60px #48e0d012}
+.welcome-orbit:before,.welcome-orbit:after{content:"";position:absolute;inset:-27px;border:1px dashed #63a8ff77;border-radius:50%;animation:welcomeSpin 24s linear infinite}
+.welcome-orbit:after{inset:30px;border-color:#ad8cff88;animation-direction:reverse;animation-duration:16s}
+.welcome-core{width:125px;height:125px;border-radius:32px;display:grid;place-items:center;background:linear-gradient(145deg,#183f55,#172044);border:1px solid #48e0d066;color:#48e0d0;font:600 48px 'IBM Plex Mono';box-shadow:0 0 55px #48e0d044;animation:corePulse 3s ease-in-out infinite}
+.welcome-chip{position:absolute;padding:8px 13px;border:1px solid #34516b;background:#0c1b2bcc;border-radius:9px;color:#a8c2d8;font:11px 'IBM Plex Mono';backdrop-filter:blur(8px)}
+.welcome-chip.one{top:35px;right:5px}.welcome-chip.two{bottom:45px;left:0}.welcome-chip.three{bottom:25px;right:4px}
+@keyframes welcomeSpin{to{transform:rotate(360deg)}}@keyframes corePulse{50%{box-shadow:0 0 85px #48e0d077;transform:scale(1.04)}}@keyframes welcomeRise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@media(max-width:760px){.welcome-inner{grid-template-columns:1fr;gap:0;padding:24px 0}.welcome-brand{margin-bottom:28px}.welcome-visual{height:210px;grid-row:1}.welcome-orbit{width:155px;height:155px}.welcome-core{width:76px;height:76px;border-radius:22px;font-size:30px}.welcome-orbit:before{inset:-15px}.welcome-orbit:after{inset:18px}.welcome-chip.one{top:8px;right:2px}.welcome-chip.two{bottom:15px;left:0}.welcome-chip.three{bottom:4px;right:0}.welcome-copy h1{font-size:2.7rem}.welcome-copy p{font-size:.98rem}}
+@media(prefers-reduced-motion:reduce){#welcomeScreen,.welcome-inner,.welcome-orbit:before,.welcome-orbit:after,.welcome-core{animation:none;transition:none}}
+
 </style>
 </head>
 <body>
+
+<div id="welcomeScreen" role="dialog" aria-label="واجهة الترحيب بمختبر CryptoLab">
+  <div class="welcome-inner">
+    <div class="welcome-copy">
+      <div class="welcome-brand"><span class="welcome-mark">Cₓ</span><span>CryptoLab <small style="color:#91a8bf;font-weight:500">/ مختبر التشفير</small></span></div>
+      <div class="welcome-kicker">WELCOME TO THE ENCRYPTION LAB</div>
+      <h1>مرحباً بك في<br><span>عالم التشفير.</span></h1>
+      <p>اكتشف كيف تُحمى البيانات، وتعرّف عملياً على التشفير المتماثل وغير المتماثل من خلال مختبر تفاعلي باللغة العربية.</p>
+      <button class="welcome-start" id="enterLab">ابدأ الآن <span aria-hidden="true">←</span></button>
+      <div class="welcome-foot">AES-256 · RSA-OAEP · WEB CRYPTO API</div>
+    </div>
+    <div class="welcome-visual" aria-hidden="true">
+      <span class="welcome-chip one">AES / 256</span><span class="welcome-chip two">SECURE DATA</span><span class="welcome-chip three">RSA / 2048</span>
+      <div class="welcome-orbit"><div class="welcome-core">01</div></div>
+    </div>
+  </div>
+</div>
+
 <header class="wrap top"><div class="brand"><div class="logo">Cₓ</div><span>CryptoLab <small style="color:var(--muted);font-weight:500">/ مختبر التشفير</small></span></div><span class="tag">EDUCATIONAL LAB · V1.0</span></header>
 <main class="wrap">
 <section class="hero"><div><div class="eyebrow">SECURE • LEARN • EXPLORE</div><h1>افهم التشفير،<br><span>وجرّبه بنفسك.</span></h1><p>مختبر تعليمي تفاعلي يشرح التشفير المتماثل وغير المتماثل من خلال تجربة عملية تعمل محلياً داخل متصفحك باستخدام Web Crypto API.</p><div class="actions"><a class="btn primary" href="#lab">ابدأ التجربة ←</a><a class="btn ghost" href="#about">عن المشروع</a></div></div><div class="orb"><div class="ring"><div class="core">01</div></div></div></section>
@@ -51,4 +95,15 @@ $('rsaDecrypt').onclick=async()=>{try{checkCrypto();if(!rsaPair)throw Error('أ�
 document.querySelectorAll('[data-copy]').forEach(btn=>btn.onclick=async()=>{const el=$(btn.dataset.copy),v=el.value??el.textContent;if(!v){toast('لا يوجد محتوى لنسخه');return}try{await navigator.clipboard.writeText(v);toast('تم النسخ')}catch(e){toast('تعذر النسخ في هذا المتصفح')}});
 $('saveFeedback').onclick=()=>{const val=$('feedbackText').value.trim();if(!val){$('feedbackStatus').textContent='اكتب الملاحظة أولاً';return}try{const items=JSON.parse(localStorage.getItem('cryptolab-feedback')||'[]');items.push({type:$('feedbackType').value,text:val,date:new Date().toISOString()});localStorage.setItem('cryptolab-feedback',JSON.stringify(items));$('feedbackText').value='';$('feedbackStatus').textContent='تم حفظ الملاحظة محلياً على هذا الجهاز.'}catch(e){$('feedbackStatus').textContent='تعذر الحفظ في هذا المتصفح.'}};
 </script>
+
+<script>
+document.body.style.overflow='hidden';
+document.getElementById('enterLab').addEventListener('click',()=>{
+  const screen=document.getElementById('welcomeScreen');
+  screen.classList.add('leaving');
+  document.body.style.overflow='';
+  window.setTimeout(()=>screen.remove(),750);
+});
+</script>
+
 </body></html>
