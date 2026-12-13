@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07111f"><title>CryptoLab | إدارة الملاحظات</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;600;700;800&display=swap');
+:root{--bg:#07111f;--panel:#10243a;--line:#28445d;--text:#eaf4ff;--muted:#91a8bf;--cyan:#48e0d0;--ok:#61e6a6;--red:#ff7187}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 5%,#14304a 0,transparent 34%),var(--bg);color:var(--text);font-family:Tajawal,sans-serif;min-height:100vh}.wrap{width:min(980px,92%);margin:auto}.top{padding:22px 0;border-bottom:1px solid #ffffff18;display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-weight:800;font-size:20px}.brand span{color:var(--cyan)}.panel{margin:35px 0;padding:24px;border:1px solid var(--line);border-radius:17px;background:#10243aee}.muted{color:var(--muted)}h1{margin:0 0 8px;font-size:28px}.field{margin:16px 0}.field label{display:block;margin-bottom:7px}.field input{width:100%;padding:13px;border-radius:10px;border:1px solid var(--line);background:#071421;color:var(--text);font:15px Tajawal}.btn{padding:11px 17px;border:0;border-radius:10px;background:linear-gradient(110deg,#48e0d0,#63a8ff);color:#061522;font:800 14px Tajawal;cursor:pointer}.btn.secondary{background:#1b344c;color:var(--text);border:1px solid var(--line)}.btn:disabled{opacity:.55;cursor:wait}.status{margin-top:12px;color:var(--muted);font-size:14px}.item{border:1px solid var(--line);background:#0a1929;border-radius:13px;padding:16px;margin:12px 0}.meta{display:flex;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:12px}.message{white-space:pre-wrap;overflow-wrap:anywhere;margin:12px 0}.pill{border:1px solid #48e0d055;color:var(--cyan);padding:3px 9px;border-radius:20px}.pill.done{color:var(--ok);border-color:#61e6a655}.empty{padding:24px;text-align:center;color:var(--muted)}.hidden{display:none!important}.actions{display:flex;gap:8px;flex-wrap:wrap}.headrow{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}@media(max-width:600px){.panel{padding:17px}.top{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<header class="wrap top"><div class="brand">Crypto<span>Lab</span> / لوحة الملاحظات</div><a class="muted" href="./">العودة للموقع</a></header>
+<main class="wrap">
+<section class="panel" id="loginPanel">
+<h1>دخول المشرف</h1><p class="muted">أدخل بريد المشرف المعتمد. سنرسل رابط دخول لمرة واحدة إلى بريدك.</p>
+<div class="field"><label for="email">البريد الإلكتروني</label><input id="email" type="email" autocomplete="email" value="hassanmhomad4@gmail.com" readonly></div>
+<button class="btn" id="sendLink">إرسال رابط الدخول</button><div class="status" id="loginStatus" role="status"></div>
+</section>
+<section class="panel hidden" id="dashboard">
+<div class="headrow"><div><h1>ملاحظات الزوار</h1><p class="muted">هذه الصفحة متاحة لحساب المشرف المصرّح به فقط.</p></div><div class="actions"><button class="btn secondary" id="refresh">تحديث</button><button class="btn secondary" id="logout">تسجيل الخروج</button></div></div>
+<div id="list" aria-live="polite"><div class="empty">جارٍ تحميل الملاحظات…</div></div>
+</section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL="https://mkoepbuqrmkoeuxtgurh.supabase.co";
+const SUPABASE_KEY="sb_publishable_6vnQktQ9448xuWT6YAl3wA_Qids9AiZ";
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const ADMIN_EMAIL="hassanmhomad4@gmail.com";
+const $=id=>document.getElementById(id);
+function showLogin(message=""){ $("loginPanel").classList.remove("hidden");$("dashboard").classList.add("hidden");$("loginStatus").textContent=message; }
+function showDashboard(){ $("loginPanel").classList.add("hidden");$("dashboard").classList.remove("hidden");loadFeedback(); }
+async function loadFeedback(){
+ const list=$("list");list.innerHTML='<div class="empty">جارٍ تحميل الملاحظات…</div>';
+ const {data,error}=await db.from("feedback").select("id,type,message,created_at,reviewed").order("created_at",{ascending:false});
+ if(error){list.innerHTML='<div class="empty">تعذر تحميل الملاحظات. تأكد من إعداد سياسات قاعدة البيانات.</div>';return;}
+ if(!data||!data.length){list.innerHTML='<div class="empty">لا توجد ملاحظات حتى الآن.</div>';return;}
+ list.innerHTML="";
+ for(const item of data){
+  const article=document.createElement("article");article.className="item";
+  const meta=document.createElement("div");meta.className="meta";
+  const type=document.createElement("span");type.className="pill";type.textContent=item.type;
+  const date=document.createElement("span");date.textContent=new Date(item.created_at).toLocaleString("ar-IQ");
+  const state=document.createElement("span");state.className="pill"+(item.reviewed?" done":"");state.textContent=item.reviewed?"تمت المراجعة":"بانتظار المراجعة";
+  meta.append(type,date,state);
+  const message=document.createElement("div");message.className="message";message.textContent=item.message;
+  article.append(meta,message);
+  if(!item.reviewed){const actions=document.createElement("div");actions.className="actions";const btn=document.createElement("button");btn.className="btn secondary";btn.textContent="وضع علامة تمت المراجعة";btn.onclick=async()=>{btn.disabled=true;const {error}=await db.from("feedback").update({reviewed:true}).eq("id",item.id);if(error){btn.disabled=false;alert("تعذر تحديث حالة الملاحظة.");}else loadFeedback();};actions.append(btn);article.append(actions);}
+  list.append(article);
+ }
+}
+$("sendLink").onclick=async()=>{const btn=$("sendLink");btn.disabled=true;$("loginStatus").textContent="جارٍ إرسال رابط الدخول…";try{const {error}=await db.auth.signInWithOtp({email:ADMIN_EMAIL,options:{emailRedirectTo:location.origin+location.pathname}});if(error)throw error;$("loginStatus").textContent="تم طلب رابط الدخول. افحص بريدك الوارد والرسائل غير المرغوب فيها.";}catch(e){$("loginStatus").textContent="تعذر إرسال رابط الدخول. تحقق من إعدادات Supabase Auth والبريد الإلكتروني.";}finally{btn.disabled=false;}};
+$("refresh").onclick=loadFeedback;
+$("logout").onclick=async()=>{await db.auth.signOut();showLogin("تم تسجيل الخروج.");};
+db.auth.onAuthStateChange(async(_event,session)=>{if(session){const email=session.user?.email?.toLowerCase();if(email===ADMIN_EMAIL){showDashboard();}else{await db.auth.signOut();showLogin("هذا الحساب غير مخوّل للوصول إلى لوحة الإدارة.");}}else if(!location.hash.includes("access_token")){showLogin();}});
+(async()=>{const {data:{session}}=await db.auth.getSession();if(session){if(session.user?.email?.toLowerCase()===ADMIN_EMAIL)showDashboard();else{await db.auth.signOut();showLogin("هذا الحساب غير مخوّل.");}}})();
+</script>
+</body></html>
